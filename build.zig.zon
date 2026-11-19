@@ -1,0 +1,8 @@
+.{
+    .name = .zig_html_tokenizer,
+    .version = "0.1.0",
+    .fingerprint = 0x3b2e993c1edee97b,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{},
+    .paths = .{ "build.zig", "build.zig.zon", "src", "README.md", "LICENSE", "NOTICE" },
+}
