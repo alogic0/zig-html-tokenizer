@@ -17,6 +17,12 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
         .imports = &.{.{ .name = "syntax-types", .module = syntax_types }},
     });
+    _ = b.addModule("css-tokenizer", .{
+        .root_source_file = b.path("src/css_tokenizer.zig"),
+        .target = target,
+        .optimize = optimize,
+        .imports = &.{.{ .name = "syntax-types", .module = syntax_types }},
+    });
     _ = b.addModule("template-syntax", .{
         .root_source_file = b.path("src/template_syntax.zig"),
         .target = target,

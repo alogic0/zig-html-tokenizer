@@ -1,6 +1,7 @@
 # zig-html-tokenizer
 
-A dependency-free HTML tokenizer for Zig 0.17.0. It reads a byte slice and
+Dependency-free HTML and CSS tokenizers for Zig 0.17.0 and 0.17.1.
+The HTML tokenizer reads a byte slice and
 returns tags, text, comments, doctypes, and parse errors with positions in
 the original input. Attribute mode exposes individual names and values.
 
@@ -37,6 +38,7 @@ pub fn firstTagName(source: []const u8) ?[]const u8 {
 | Import | API |
 | --- | --- |
 | `html-tokenizer` | Tokenizer, language selection, and source spans. Set `.return_attrs = true` to scan attributes. |
+| `css-tokenizer` | CSS tokens with byte ranges from `token.span()`. Set `.return_comments = true` to include comments. |
 | `template-syntax` | Recognizes directive names such as `:if` and locates expressions in attributes. |
 | `syntax-types` | Shared language, span, and source position types. |
 
@@ -47,6 +49,6 @@ their tests.
 
 ## Source and license
 
-The five implementation files come from SuperHTML 0.7.1 and retain its MIT
+The HTML, template, and CSS sources and their tests come from SuperHTML 0.7.1 and retain its MIT
 license. The named character reference matcher is adapted from Ryan Liptak's
 0BSD-licensed implementation. [SuperHTML source](https://github.com/alogic0/superhtml/tree/c987b4632d7d37b01cd037a7a4b971faab0531a7/src) · [MIT license](LICENSE) · [Matcher attribution and license](NOTICE)
