@@ -39,4 +39,18 @@ pub fn build(b: *std.Build) void {
         const tests = b.addTest(.{ .name = name, .root_module = module });
         test_step.dependOn(&b.addRunArtifact(tests).step);
     }
+
+    // Consumers can build the public module without fetching release tools.
+    if (!b.isRoot()) return;
+    const version_step = b.step("version", "Check and print the package version or set it with -- set X.Y.Z");
+    if (comptime @import("builtin").zig_version.order(.{ .major = 0, .minor = 17, .patch = 1 }) == .lt) {
+        version_step.dependOn(&b.addFail("Use Zig 0.17.1 for version management").step);
+        return;
+    }
+    const updater = b.dependency("package_version", .{ .target = b.graph.host });
+    const run_version = b.addRunArtifact(updater.artifact("zig-package-version"));
+    run_version.setCwd(b.path("."));
+    run_version.addPassthruArgs();
+    run_version.has_side_effects = true;
+    version_step.dependOn(&run_version.step);
 }

@@ -1,6 +1,7 @@
 # zig-html-tokenizer
 
-Dependency-free HTML and CSS tokenizers for Zig 0.17.0 and 0.17.1.
+The HTML and CSS tokenizers support Zig 0.17.0 and 0.17.1 and have no
+runtime dependencies.
 The HTML tokenizer reads a byte slice and
 returns tags, text, comments, doctypes, and parse errors with positions in
 the original input. Attribute mode exposes individual names and values.
@@ -46,6 +47,11 @@ pub fn firstTagName(source: []const u8) ?[]const u8 {
 
 Run `zig build` to compile the public modules and `zig build test` to run
 their tests.
+
+With Zig 0.17.1, run `zig build version` to check and print the manifest
+version or `zig build version -- set X.Y.Z` to change it. The root build
+uses `versions.zon` and the pinned `zig-package-version` tool. Consumers
+and builds with Zig 0.17.0 skip that dependency.
 
 ## Source and license
 
