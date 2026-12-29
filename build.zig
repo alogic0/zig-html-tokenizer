@@ -40,15 +40,22 @@ pub fn build(b: *std.Build) void {
         test_step.dependOn(&b.addRunArtifact(tests).step);
     }
 
-    // Consumers can build the public module without fetching release tools.
+    // Keep the release tool outside the package's dependency graph.
     if (!b.isRoot()) return;
     const version_step = b.step("version", "Check and print the package version or set it with -- set X.Y.Z");
     if (comptime @import("builtin").zig_version.order(.{ .major = 0, .minor = 17, .patch = 1 }) == .lt) {
         version_step.dependOn(&b.addFail("Use Zig 0.17.1 for version management").step);
         return;
     }
-    const updater = b.dependency("package_version", .{ .target = b.graph.host });
-    const run_version = b.addRunArtifact(updater.artifact("zig-package-version"));
+    const run_version = b.addSystemCommand(&.{ b.graph.zig_exe, "build", "--build-file", "tools/version/build.zig" });
+    if (b.graph.system_package_mode) {
+        const hash = @import("tools/version/build.zig.zon").dependencies.package_version.hash;
+        const ready = b.addCheckFile(b.path("tools/version/zig-pkg/" ++ hash ++ "/build.zig"), .{});
+        ready.setName("Check offline release tool (run zig build version online first)");
+        run_version.step.dependOn(&ready.step);
+        run_version.addArgs(&.{ "--system", "tools/version/zig-pkg" });
+    }
+    run_version.addArg("--");
     run_version.setCwd(b.path("."));
     run_version.addPassthruArgs();
     run_version.has_side_effects = true;

@@ -16,7 +16,7 @@ jobs:
       - uses: mlugg/setup-zig@d1434d08867e3ee9daa34448df10607b98908d29
         with:
           version: ${{ matrix.zig }}
-      - run: zig fmt --check build.zig build.zig.zon versions.zon src
+      - run: zig fmt --check build.zig build.zig.zon versions.zon tools/version/build.zig tools/version/build.zig.zon src
       - if: matrix.zig == '0.17.1'
         run: zig build version
       - run: zig build test check -j2 --summary line

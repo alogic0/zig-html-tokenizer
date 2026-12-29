@@ -49,9 +49,10 @@ Run `zig build` to compile the public modules and `zig build test` to run
 their tests.
 
 With Zig 0.17.1, run `zig build version` to check and print the manifest
-version or `zig build version -- set X.Y.Z` to change it. The root build
-uses `versions.zon` and the pinned `zig-package-version` tool. Consumers
-and builds with Zig 0.17.0 skip that dependency.
+version or `zig build version -- set X.Y.Z` to change it. Only this step
+uses `versions.zon` and `zig-package-version`, pinned in `tools/version`.
+Run it online once before using `--system` for version checks. Ordinary
+builds and consumers need no release dependencies.
 
 ## Source and license
 
